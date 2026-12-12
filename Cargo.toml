@@ -1,0 +1,32 @@
+[package]
+name = "drivesync-server"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "drivesync's own server: the part of Drive API v3 that drivesync sends, with Drive's rules"
+repository = "https://github.com/DigitalCyberSoft/drivesync-server"
+
+[dependencies]
+anyhow = "1.0.105"
+# PBKDF2 for passwords, from the crypto rustls already builds on.
+aws-lc-rs = "1.19.0"
+base64 = "0.23.1"
+bytes = "1"
+clap = { version = "4.6.10", features = ["derive", "env"] }
+getrandom = "0.4.3"
+http = "1"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+md-5 = "0.11.0"
+rcgen = { version = "0.14.10", default-features = false, features = ["aws_lc_rs"] }
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+rustls = { version = "0.23.47", default-features = false, features = ["aws_lc_rs", "std"] }
+serde_json = "1.0.154"
+sha2 = "0.11.3"
+tokio = { version = "1.54.1", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws_lc_rs"] }
+url = "2.5.9"
+
+[dev-dependencies]
+tempfile = "3.27.0"
